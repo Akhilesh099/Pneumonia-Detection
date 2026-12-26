@@ -1,27 +1,50 @@
 # Pneumonia Detection
 
-This repository contains a chest X-ray pneumonia classifier and a separate
-EEG-digit ESN demonstration.
+This repository contains a chest X-ray pneumonia CNN and a separate EEG-digit
+ESN demonstration. The ESN is a different task; it does not classify pneumonia
+or ECG signals.
 
 ## Models
 
-- **CNN:** The first model is available in [`cnn/`](cnn/). It includes training
-  and prediction scripts, evaluation reports, plots, and trained weights.
-- **EEG digit ESN demo:** A separate imagined-digit EEG classifier is in
-  [`esn/eeg_digit/`](esn/eeg_digit/). It is not a pneumonia or ECG model.
-- A pneumonia-specific HQESN/ESN implementation has not been added.
+### Chest X-ray CNN
 
-## CNN test results
+The CNN predicts **NORMAL** or **PNEUMONIA** from a chest X-ray. Its code,
+trained weights, reports, and plots are in [`cnn/`](cnn/). See the
+[`CNN README`](cnn/README.md) for details.
 
-On the project's 624-image held-out test set, the saved CNN checkpoint achieved
-77.24% accuracy, 96.15% pneumonia recall, and 45.73% normal specificity. See
-[`cnn/RESULTS_SUMMARY.txt`](cnn/RESULTS_SUMMARY.txt) for the full report.
+Quick prediction from the repository root:
 
-## Important
+```powershell
+python -m pip install -r cnn\requirements.txt
+python cnn\predict.py "path\to\xray.jpeg"
+```
 
-This is an educational/research project, not a medical device or a substitute
-for clinical evaluation. Its test results show substantial false positives;
-do not use its output to diagnose or guide treatment.
+On the 624-image held-out test set, the saved checkpoint achieved 77.24%
+accuracy, 96.15% pneumonia recall, and 45.73% normal specificity. See
+[`cnn/RESULTS_SUMMARY.txt`](cnn/RESULTS_SUMMARY.txt) for the full results.
 
-The chest X-ray dataset is not included. Dataset licensing and access are
-described in [`cnn/README.md`](cnn/README.md).
+### EEG-digit ESN demonstration
+
+The ESN in [`esn/eeg_digit/`](esn/eeg_digit/) classifies imagined-digit EEG
+trials into labels `-1` and `0`-`9`. It is not a pneumonia-specific ESN. Its
+run instructions are in the
+[`EEG ESN README`](esn/eeg_digit/README.md).
+
+```powershell
+python -m pip install -r esn\eeg_digit\requirements.txt
+python esn\eeg_digit\run_esn.py --txt-path "path\to\EP1.01.txt" --max-trials 20000
+```
+
+The EEG dataset is not included. A pneumonia-specific HQESN/ESN implementation
+has not been added.
+
+## Data and safety
+
+Neither dataset is included. The chest X-ray dataset and its terms are
+documented in [`cnn/README.md`](cnn/README.md). The EEG ESN is an educational
+experiment, not a medical, identity, or authentication system.
+
+The CNN is also for education/research only, not a medical device or a
+substitute for clinical evaluation. Its low normal specificity means it can
+produce substantial false positives; do not use it to diagnose or guide
+treatment.
