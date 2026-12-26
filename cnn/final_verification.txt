@@ -5,7 +5,6 @@ WEIGHT CHECKS
 - Current weight file: model/chest_xray_model.best.weights.h5
 - File size: 127377008 bytes
 - SHA256: FDD5874C8AEC6CD8E8961633CEB1CC4DA5DF28B95C34D261D928057FD5F9F863
-- Backup: model/backup_20261106/chest_xray_model.best.weights.h5
 - Custom own_build_model construction: PASSED
 - Weight loading: PASSED
 
