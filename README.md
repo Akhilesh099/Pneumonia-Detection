@@ -1,13 +1,15 @@
 # Pneumonia Detection
 
-This repository brings together chest X-ray pneumonia classification models.
+This repository contains a chest X-ray pneumonia classifier and a separate
+EEG-digit ESN demonstration.
 
 ## Models
 
 - **CNN:** The first model is available in [`cnn/`](cnn/). It includes training
   and prediction scripts, evaluation reports, plots, and trained weights.
-- **HQESN / ESN:** Existing project notes are preserved in [`esn/README.md`](esn/README.md).
-  The ESN implementation will be added separately.
+- **EEG digit ESN demo:** A separate imagined-digit EEG classifier is in
+  [`esn/eeg_digit/`](esn/eeg_digit/). It is not a pneumonia or ECG model.
+- A pneumonia-specific HQESN/ESN implementation has not been added.
 
 ## CNN test results
 

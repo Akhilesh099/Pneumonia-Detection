@@ -1,5 +1,7 @@
-# HQESN-Pneumonia-Detection
-A Hybrid Quantum Echo State Network (HQESN) for chest X-ray pneumonia detection using Deep ESN, fixed random projection, and a fixed quantum reservoir. Includes hyperparameter optimization, reproducible experiments, comprehensive evaluation, and Raspberry Pi deployment for edge AI inference.
+# Echo State Network models
 
-This README preserves the original project description. The ESN implementation
-and its artifacts are not included in this repository yet.
+[`eeg_digit/`](eeg_digit/) contains an ESN demo for classifying imagined digits
+from EEG signals. It is a separate task from the chest X-ray pneumonia CNN and
+does not classify pneumonia or ECG signals.
+
+A pneumonia-specific HQESN/ESN implementation is not included yet.

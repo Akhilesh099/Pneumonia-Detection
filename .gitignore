@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 .env
 chest_xray/
+esn/eeg_digit/data/
+esn/eeg_digit/*.pkl
+esn/eeg_digit/*.zip
