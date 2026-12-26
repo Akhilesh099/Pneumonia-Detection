@@ -1,0 +1,54 @@
+CNN PNEUMONIA PROJECT FINAL VERIFICATION
+Generated: 2026-11-06
+
+WEIGHT CHECKS
+- Current weight file: model/chest_xray_model.best.weights.h5
+- File size: 127377008 bytes
+- SHA256: FDD5874C8AEC6CD8E8961633CEB1CC4DA5DF28B95C34D261D928057FD5F9F863
+- Backup: model/backup_20261106/chest_xray_model.best.weights.h5
+- Custom own_build_model construction: PASSED
+- Weight loading: PASSED
+
+SINGLE IMAGE CHECK
+- Status: PASSED
+- Command: python predict.py "IMAGE_PATH"
+- Interactive command: python predict.py
+- Tested normal and pneumonia files: PASSED
+- Notes: Exact per-image probability depends on Keras model evaluation behavior; no random threshold was applied.
+
+BATCH CHECK
+- Status: PASSED
+- Batch size: 24
+- Official test images: 624
+- Complete evaluation: PASSED
+
+OFFICIAL TEST RESULTS
+- Correct predictions: 482
+- Incorrect predictions: 142
+- Accuracy: 77.24%
+- Precision for PNEUMONIA: 74.70%
+- Recall for PNEUMONIA: 96.15%
+- F1-score for PNEUMONIA: 84.08%
+- Specificity for NORMAL: 45.73%
+- Confusion matrix, rows actual [NORMAL, PNEUMONIA], columns predicted [NORMAL, PNEUMONIA]:
+  [[107, 127],
+   [ 15, 375]]
+
+SAMPLE RESULTS
+- Five NORMAL samples: 0 of 5 matched NORMAL.
+- Five PNEUMONIA samples: 5 of 5 matched PNEUMONIA.
+- Normal sample probabilities showed false Pneumonia predictions.
+
+LIMITATIONS
+- The current checkpoint heavily favors Pneumonia on this test split.
+- Normal specificity is low.
+- No additional training was run for this verification.
+- Results are dataset performance, not a clinical diagnosis.
+- requests/urllib3 dependency warnings and TensorFlow informational messages do not prevent prediction.
+
+GENERATED OUTPUTS
+- evaluate.py
+- plots/02_confusion_matrix.png
+- plots/03_metrics_summary.png
+- RESULTS_SUMMARY.txt
+- final_verification.txt

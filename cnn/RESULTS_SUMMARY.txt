@@ -1,0 +1,41 @@
+CHEST X-RAY PNEUMONIA CLASSIFICATION - FINAL TEST REPORT
+
+MODEL USED
+  File: model/chest_xray_model.best.weights.h5
+  Architecture: own_build_model
+  Input: 224 x 224 x 3
+  Output: 2 softmax probabilities
+  Normal class index: 0
+  Pneumonia class index: 1
+
+DATASET
+  Official held-out test images: 624
+  Normal test images: 234
+  Pneumonia test images: 390
+
+TEST EVALUATION
+  Correct predictions: 482
+  Incorrect predictions: 142
+  Accuracy: 77.24%
+  Pneumonia precision: 74.70%
+  Pneumonia recall: 96.15%
+  Pneumonia F1-score: 84.08%
+  Normal specificity: 45.73%
+
+CONFUSION MATRIX
+  Rows = actual class; columns = predicted class
+  Order: [NORMAL, PNEUMONIA]
+
+                    Predicted NORMAL  Predicted PNEUMONIA
+  Actual NORMAL              107                  127
+  Actual PNEUMONIA            15                  375
+
+  True negatives: 107
+  False positives: 127
+  False negatives: 15
+  True positives: 375
+
+LIMITATIONS
+  The current checkpoint favors Pneumonia and has low Normal specificity.
+  Confidence is not a medical probability of disease.
+  This project is not suitable as an independent medical diagnosis system.
